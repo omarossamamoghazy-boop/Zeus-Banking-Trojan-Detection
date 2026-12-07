@@ -1,0 +1,33 @@
+# =====================================================================================
+#  zeus-custom.rules  -  Custom Suricata detections for Zeus / Zbot banking-trojan C2
+#  SOC Diploma Project - Phase 2 (Network Monitoring)
+#  SID range 9000001-9000099 (local rules)    classtype: trojan-activity
+#  MITRE ATT&CK references are in the metadata of every rule.
+# =====================================================================================
+
+# --- 1. Threat-intel IOC: DNS look-up of the known Zeus C2 domain --------------------
+alert dns $HOME_NET any -> any any (msg:"ZEUS-LAB IOC DNS query for known Zeus C2 domain update-microsoft-secure.biz"; dns.query; content:"update-microsoft-secure.biz"; nocase; endswith; classtype:trojan-activity; sid:9000001; rev:2; metadata:mitre_tactic TA0011, mitre_technique T1071.004, malware_family Zeus;)
+
+# --- 2. Encrypted configuration download (Zeus fetches config.bin after infection) ---
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"ZEUS-LAB Zeus encrypted config download (GET /cfg/config.bin)"; flow:established,to_server; http.method; content:"GET"; http.uri; content:".bin"; endswith; content:"/cfg/"; http.user_agent; content:"MSIE 7.0"; classtype:trojan-activity; sid:9000002; rev:2; metadata:mitre_tactic TA0011, mitre_technique T1105, malware_family Zeus;)
+
+# --- 3. C2 check-in: POST to gate.php with legacy IE7 UA and binary body -------------
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"ZEUS-LAB Zeus C2 check-in POST /gate.php (binary RC4 body, legacy MSIE 7 UA)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/gate.php"; endswith; http.user_agent; content:"MSIE 7.0|3b| Windows NT 5.1"; http.content_type; content:"application/octet-stream"; classtype:trojan-activity; sid:9000003; rev:2; metadata:mitre_tactic TA0011, mitre_technique T1071.001, malware_family Zeus;)
+
+# --- 4. Beaconing: >= 5 gate.php POSTs from one host in 2 minutes -------------------
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"ZEUS-LAB Zeus periodic C2 beaconing (5+ gate.php POSTs in 120s)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"gate.php"; threshold:type threshold, track by_src, count 5, seconds 120; classtype:trojan-activity; sid:9000004; rev:2; metadata:mitre_tactic TA0011, mitre_technique T1071.001, malware_family Zeus;)
+
+# --- 5. Possible data exfiltration: large binary POST to gate.php ------------------
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"ZEUS-LAB Zeus possible form-grab exfiltration (large binary POST to gate.php)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"gate.php"; http.request_body; bsize:>110; classtype:trojan-activity; sid:9000005; rev:3; metadata:mitre_tactic TA0010, mitre_technique T1041, malware_family Zeus;)
+
+# --- 6. C2 reply: small binary octet-stream answer from a "panel" ------------------
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"ZEUS-LAB Zeus C2 panel response (octet-stream reply to gate.php)"; flow:established,to_client; http.stat_code; content:"200"; http.content_type; content:"application/octet-stream"; http.response_body; bsize:<16; classtype:trojan-activity; sid:9000006; rev:1; metadata:mitre_tactic TA0011, mitre_technique T1573.001, malware_family Zeus;)
+
+# --- 7. DGA / P2P fallback: abnormal DNS query rate from one host -------------------
+alert dns $HOME_NET any -> any any (msg:"ZEUS-LAB Possible Zeus DGA fallback - abnormal DNS query rate from host"; dns.query; content:"."; threshold:type both, track by_src, count 12, seconds 30; classtype:trojan-activity; sid:9000007; rev:5; metadata:mitre_tactic TA0011, mitre_technique T1568.002, malware_family Zeus;)
+
+# --- 8. DGA-looking long random domain queried ------------------------------------
+alert dns $HOME_NET any -> any any (msg:"ZEUS-LAB DGA-like random domain lookup (12-22 letters, .ru/.biz/.info)"; dns.query; pcre:"/^[a-z]{12,22}\.(ru|biz|info)$/"; threshold:type limit, track by_src, count 3, seconds 60; classtype:trojan-activity; sid:9000008; rev:2; metadata:mitre_tactic TA0011, mitre_technique T1568.002, malware_family Zeus;)
+
+# --- 9. Threat-intel IOC: any connection to the known C2 IP ------------------------
+alert tcp $HOME_NET any -> 172.28.0.66 [80,443,8080] (msg:"ZEUS-LAB IOC connection to known Zeus C2 IP 172.28.0.66"; flow:to_server; flags:S; threshold:type limit, track by_src, count 1, seconds 300; classtype:trojan-activity; sid:9000009; rev:1; metadata:mitre_tactic TA0011, mitre_technique T1071, malware_family Zeus;)

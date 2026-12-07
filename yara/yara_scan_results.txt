@@ -1,0 +1,9 @@
+Zeus YARA scan results
+TARGET                        MATCHED YARA RULES
+--------------------------------------------------------------------------------------
+HKLM_SOFTWARE.reg             ZeusLab_Persistence_Registry_Export
+local.ds                      ZeusLab_Encrypted_Config_Store, ZeusLab_Encrypted_Config_Download
+sdra64.exe                    ZeusLab_Masqueraded_Binary
+user.ds                       ZeusLab_Encrypted_Config_Store
+sdra64_15.dmp                 ZeusLab_Memory_Decrypted_Config, ZeusLab_Simulation_Marker
+sdra64_9.dmp                  ZeusLab_Persistence_Registry_Export, ZeusLab_Memory_C2_Report, ZeusLab_Simulation_Marker

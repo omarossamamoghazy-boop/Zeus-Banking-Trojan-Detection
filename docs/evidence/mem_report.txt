@@ -1,0 +1,38 @@
+==============================================================================
+MEMORY FORENSICS REPORT - Zeus victim WKS-FIN-07  (Phase 4)
+acquired: 2026-12-06 16:19:58 UTC
+==============================================================================
+
+[1] PROCESS LIST  (Volatility windows.pslist equivalent)
+   PID    PPID  NAME              CMDLINE
+     1       0  start.sh          /bin/sh ./start.sh
+     7       1  python3           python3 /opt/lab/endpoint_sensor.py
+     8       1  tail              tail -f /dev/null
+     9       0  sdra64.exe        /victim/C/WINDOWS/system32/sdra64.exe /opt/lab/zeus_emulator.py --stag  <== Zeus dropper (masquerade)
+    15       9  svchost.exe       /victim/C/WINDOWS/system32/svchost.exe /victim/C/WINDOWS/system32/.inj  <== injected host
+    36       0  python3           python3 /opt/lab/acquire_memory.py
+
+[2] NETWORK CONNECTIONS  (Volatility windows.netscan equivalent)
+LOCAL                 REMOTE                STATE        PID/PROC
+127.0.0.11:43163      0.0.0.0:0             LISTEN       None/-
+172.28.0.10:33346     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:60946     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:43344     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:41084     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:55300     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:55312     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:58144     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:55324     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+172.28.0.10:58142     172.28.0.66:80        TIME_WAIT    None/-  <== C2 channel
+
+[3] ACQUIRING PROCESS MEMORY  pid=9 (sdra64.exe)
+    dumped 187 readable regions -> /evidence/sdra64_9.dmp  (32,514,048 bytes)
+
+[4] SUSPICIOUS RWX / W+X REGIONS  (Volatility windows.malfind equivalent)
+    (none flagged by perms; see injected svchost.exe below)
+    injected host svchost.exe pid=15: 1 W+X region(s), dump -> /evidence/sdra64_15.dmp
+
+[5] STRINGS CARVED FROM MEMORY  (Volatility yarascan / strings equivalent)
+    [decrypted config header ] ZEUS_CONFIG botnet="
+    [webinject target        ] webinject=https://online.examplebank.lab/*
+    [form-grab (test) credential] NOT_A_REAL_PASSWORD

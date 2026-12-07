@@ -1,0 +1,38 @@
+<dashboard version="1.1" theme="dark">
+  <label>Zeus SOC - Threat Overview</label>
+  <description>Zeus banking-trojan activity in the isolated lab: Suricata network detections + endpoint telemetry</description>
+  <row>
+    <panel><single><title>Suricata Zeus alerts</title>
+      <search><query>index=zeus_network event_type=alert alert.signature_id&gt;=9000001 alert.signature_id&lt;=9000099 | stats count</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xdc4e41"]</option><option name="rangeValues">[0]</option><option name="useColors">1</option></single></panel>
+    <panel><single><title>C2 beacons (POST /gate.php)</title>
+      <search><query>index=zeus_network event_type=http http.url="*gate.php" http.http_method=POST | stats count</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xf1813f"]</option><option name="rangeValues">[0]</option><option name="useColors">1</option></single></panel>
+    <panel><single><title>Infected hosts</title>
+      <search><query>index=zeus_network event_type=alert alert.signature_id&gt;=9000001 alert.signature_id&lt;=9000099 | stats dc(src_ip)</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xdc4e41"]</option><option name="rangeValues">[0]</option><option name="useColors">1</option></single></panel>
+    <panel><single><title>DGA REFUSED responses</title>
+      <search><query>index=zeus_network event_type=dns dns.rcode=REFUSED | stats count</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xf8be34"]</option><option name="rangeValues">[0]</option><option name="useColors">1</option></single></panel>
+    <panel><single><title>Endpoint events (Sysmon-style)</title>
+      <search><query>index=zeus_endpoint | stats count</query><earliest>-24h</earliest><latest>now</latest></search></single></panel>
+  </row>
+  <row>
+    <panel><chart><title>Malicious activity trend - Suricata alerts by signature (1 min)</title>
+      <search><query>index=zeus_network event_type=alert | timechart span=1m count BY alert.signature useother=f limit=10</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="charting.chart">column</option><option name="charting.chart.stackMode">stacked</option><option name="charting.legend.placement">bottom</option><option name="height">330</option></chart></panel>
+  </row>
+  <row>
+    <panel><chart><title>Outbound HTTP to C2 by URI</title>
+      <search><query>index=zeus_network event_type=http | timechart span=1m count BY http.url</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="charting.chart">line</option><option name="charting.legend.placement">bottom</option></chart></panel>
+    <panel><chart><title>Alert categories (MITRE technique)</title>
+      <search><query>index=zeus_network event_type=alert alert.signature_id&gt;=9000001 | rex field=_raw "mitre_technique\":\[\"(?&lt;technique&gt;[^\"]+)" | stats count BY technique</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="charting.chart">pie</option></chart></panel>
+  </row>
+  <row>
+    <panel><table><title>Infection timeline - host + network (WKS-FIN-07)</title>
+      <search><query>(index=zeus_endpoint (EventID=1 OR EventID=11 OR EventID=13 OR EventID=3)) OR (index=zeus_network event_type=alert) | eval source_type=if(index="zeus_network","NETWORK (Suricata)","ENDPOINT (Sysmon EID ".EventID.")"), detail=coalesce('alert.signature', TargetFilename, TargetObject." = ".Details, ProcessName." :: ".CommandLine, ProcessName." -&gt; ".DestinationIp.":".DestinationPort) | search NOT detail="*endpoint_sensor*" | dedup detail | sort 0 _time | table _time source_type detail | head 40</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="count">20</option></table></panel>
+  </row>
+</dashboard>

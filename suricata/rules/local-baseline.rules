@@ -1,0 +1,2 @@
+alert icmp any any -> $HOME_NET any (msg:"LAB ICMP ping to internal host"; itype:8; sid:9000050; rev:1; classtype:not-suspicious;)
+alert http any any -> any any (msg:"LAB outbound HTTP request observed"; flow:established,to_server; http.method; content:"GET"; threshold:type limit, track by_src, count 1, seconds 300; sid:9000051; rev:1; classtype:not-suspicious;)

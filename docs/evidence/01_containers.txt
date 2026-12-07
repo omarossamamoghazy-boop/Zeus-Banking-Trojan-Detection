@@ -1,0 +1,7 @@
+PS D:\SOC-Projects> docker compose -f D:\SOC-Projects\_work\P1\lab\docker-compose.yml ps --format "table {{.Name}}\t{{.Status}}"
+NAME            STATUS
+soc-splunk      Up 15 minutes (healthy)
+zeus-c2         Up 15 minutes
+zeus-dns        Up 15 minutes
+zeus-suricata   Up About a minute
+zeus-victim     Up About a minute

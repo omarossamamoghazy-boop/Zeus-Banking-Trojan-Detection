@@ -1,0 +1,11 @@
+<dashboard version="1.1" theme="dark">
+  <label>Zeus Correlation Rules - Results</label>
+  <description>Live output of the six correlation searches (ZEUS-COR-01..06)</description>
+  <row><panel><table><title>COR-01 Abnormal outbound beaconing</title><search><query>| savedsearch "ZEUS-COR-01 Abnormal outbound beaconing to single destination"</query><earliest>-24h</earliest><latest>now</latest></search></table></panel></row>
+  <row><panel><table><title>COR-03 Network C2 alert linked to process execution</title><search><query>| savedsearch "ZEUS-COR-03 Network C2 alert linked to process execution"</query><earliest>-24h</earliest><latest>now</latest></search></table></panel></row>
+  <row><panel><table><title>COR-04 Dropper + persistence followed by C2</title><search><query>| savedsearch "ZEUS-COR-04 Dropper file + persistence followed by C2 traffic"</query><earliest>-24h</earliest><latest>now</latest></search></table></panel></row>
+  <row>
+    <panel><table><title>COR-05 DGA NXDOMAIN burst</title><search><query>| savedsearch "ZEUS-COR-05 DGA fallback - NXDOMAIN burst"</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+    <panel><table><title>COR-06 Masquerading processes</title><search><query>| savedsearch "ZEUS-COR-06 Masquerading system process outside standard path"</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+  </row>
+</dashboard>

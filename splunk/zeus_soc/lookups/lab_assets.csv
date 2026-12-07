@@ -1,0 +1,4 @@
+ip,hostname,role,owner
+172.28.0.10,WKS-FIN-07,Finance workstation (victim),Finance dept
+172.28.0.53,lab-dns,Internal DNS server,IT
+172.28.0.66,update-microsoft-secure.biz,Zeus C2 server (threat intel),Adversary

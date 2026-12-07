@@ -1,0 +1,64 @@
+# Zeus SOC lab - isolated detection environment
+# zeus-lab is an INTERNAL network: containers on it have NO route to the Internet or the home LAN.
+name: zeus-lab
+networks:
+  soc-net: {}            # analyst network (Splunk UI published on 127.0.0.1 only)
+  zeus-lab:
+    internal: true
+    ipam:
+      config: [{ subnet: 172.28.0.0/24 }]
+volumes:
+  suricata-logs: {}
+  endpoint-logs: {}
+  c2-logs: {}
+services:
+  dns:
+    build: ./dns
+    image: zeus-lab-dns:1.0
+    container_name: zeus-dns
+    volumes: [ "./dns/dnsmasq.conf:/etc/dnsmasq.conf:ro", "c2-logs:/logs" ]
+    networks: { zeus-lab: { ipv4_address: 172.28.0.53 } }
+  c2:
+    image: python:3.11-slim
+    container_name: zeus-c2
+    command: python3 /opt/c2/fake_c2_server.py
+    volumes: [ "./c2:/opt/c2:ro", "c2-logs:/logs" ]
+    networks: { zeus-lab: { ipv4_address: 172.28.0.66 } }
+  victim:
+    build: ./victim
+    image: zeus-lab-victim:1.0
+    container_name: zeus-victim
+    hostname: WKS-FIN-07
+    dns: [ 172.28.0.53 ]
+    environment: [ "BEACONS=30", "INTERVAL=8" ]
+    cap_add: [ SYS_PTRACE ]
+    volumes: [ "endpoint-logs:/logs/endpoint", "./evidence:/evidence" ]
+    networks: { zeus-lab: { ipv4_address: 172.28.0.10 } }
+  suricata:
+    image: jasonish/suricata:7.0
+    container_name: zeus-suricata
+    network_mode: "service:victim"        # sniffs the victim's interface (like a SPAN port)
+    cap_add: [ NET_ADMIN, NET_RAW, SYS_NICE ]
+    user: root
+    entrypoint: ["/usr/bin/suricata"]
+    command: ["-i","eth0","-c","/etc/suricata/suricata.yaml","-v","--set","logging.outputs.1.file.enabled=no"]
+    volumes:
+      - "../suricata/suricata.yaml:/etc/suricata/suricata.yaml:ro"
+      - "../suricata/rules:/var/lib/suricata/rules"
+      - "suricata-logs:/var/log/suricata"
+    depends_on: [ victim ]
+  splunk:
+    image: splunk/splunk:9.4
+    container_name: soc-splunk
+    hostname: soc-splunk
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_PASSWORD=${SPLUNK_PASSWORD:-ChangeMe_Lab2026!}
+    ports: [ "127.0.0.1:8000:8000", "127.0.0.1:8089:8089" ]
+    volumes:
+      - "../splunk/zeus_soc:/opt/splunk/etc/apps/zeus_soc"
+      - "suricata-logs:/data/suricata:ro"
+      - "endpoint-logs:/data/endpoint:ro"
+      - "c2-logs:/data/lab:ro"
+    networks: [ soc-net ]

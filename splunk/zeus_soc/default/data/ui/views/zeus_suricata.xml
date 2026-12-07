@@ -1,0 +1,22 @@
+<dashboard version="1.1" theme="dark">
+  <label>Suricata IDS - Alert Integration</label>
+  <description>All Suricata EVE events forwarded into Splunk (ET Open + custom Zeus rules)</description>
+  <row>
+    <panel><chart><title>EVE events by type</title>
+      <search><query>index=zeus_network | stats count BY event_type</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="charting.chart">bar</option></chart></panel>
+    <panel><chart><title>Alerts by severity</title>
+      <search><query>index=zeus_network event_type=alert | stats count BY alert.severity</query><earliest>-24h</earliest><latest>now</latest></search>
+      <option name="charting.chart">pie</option></chart></panel>
+  </row>
+  <row>
+    <panel><table><title>Suricata alerts (signature / sid / count)</title>
+      <search><query>index=zeus_network event_type=alert | stats count first(_time) AS first last(_time) AS last BY alert.signature_id alert.signature alert.category src_ip dest_ip | convert ctime(first) ctime(last) | sort - count</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+  </row>
+  <row>
+    <panel><table><title>DNS queries observed</title>
+      <search><query>index=zeus_network event_type=dns dns.type=answer | stats count BY dns.rrname dns.rcode | sort - count</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+    <panel><table><title>HTTP requests observed</title>
+      <search><query>index=zeus_network event_type=http | stats count BY http.hostname http.http_method http.url http.http_user_agent http.status</query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+  </row>
+</dashboard>

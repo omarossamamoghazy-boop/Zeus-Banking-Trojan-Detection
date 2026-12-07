@@ -1,0 +1,7 @@
+<nav search_view="search" color="#B22222">
+  <view name="zeus_overview" default="true"/>
+  <view name="zeus_suricata"/>
+  <view name="zeus_correlation"/>
+  <view name="search"/>
+  <a href="/app/zeus_soc/alerts">Triggered Alerts</a>
+</nav>

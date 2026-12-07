@@ -1,0 +1,4 @@
+PS D:\SOC-Projects> docker logs zeus-suricata 2>&1 | Select-String "rule files processed|Engine started" | Select-Object -Last 2
+
+Info: detect: 2 rule files processed. 11 rules successfully loaded, 0 rules failed, 0
+Notice: threads: Threads created -> W: 12 FM: 1 FR: 1   Engine started.

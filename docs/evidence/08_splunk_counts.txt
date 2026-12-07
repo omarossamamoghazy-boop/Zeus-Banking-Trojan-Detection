@@ -1,0 +1,53 @@
+PS D:\SOC-Projects> docker exec soc-splunk /opt/splunk/bin/splunk search "| tstats count where index=zeus_* by index sourcetype" -auth admin:ChangeMe_Lab2026! -preview false
+    index      sourcetype  count
+------------- ------------ -----
+zeus_endpoint lab:sysmon      38
+zeus_network  suricata:eve  1515
+
+Warning: cannot create "/opt/splunk/var/log/splunk"
+
+Warning: cannot create "/opt/splunk/var/log/introspection"
+
+Warning: cannot create "/opt/splunk/var/log/watchdog"
+
+Warning: cannot create "/opt/splunk/var/log/client_events"
+Pid file "/opt/splunk/var/run/splunk/splunkd.pid" unreadable.: Permission denied
+Error opening username mapping file: /opt/splunk/etc/users/users.ini err: Cannot open file=/opt/splunk/etc/users/users.ini for parsing: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_httpinput/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_instrumentation/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/system/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/learned/metadata/local.meta: Permission denied
+Error opening username mapping file: /opt/splunk/etc/users/users.ini err: Cannot open file=/opt/splunk/etc/users/users.ini for parsing: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_httpinput/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_instrumentation/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/system/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/learned/metadata/local.meta: Permission denied
+Error opening username mapping file: /opt/splunk/etc/users/users.ini err: Cannot open file=/opt/splunk/etc/users/users.ini for parsing: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_httpinput/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_instrumentation/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/system/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/learned/metadata/local.meta: Permission denied
+Error opening username mapping file: /opt/splunk/etc/users/users.ini err: Cannot open file=/opt/splunk/etc/users/users.ini for parsing: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_httpinput/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_instrumentation/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/system/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/learned/metadata/local.meta: Permission denied
+Error opening username mapping file: /opt/splunk/etc/users/users.ini err: Cannot open file=/opt/splunk/etc/users/users.ini for parsing: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_httpinput/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_instrumentation/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/system/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/learned/metadata/local.meta: Permission denied
+Error opening username mapping file: /opt/splunk/etc/users/users.ini err: Cannot open file=/opt/splunk/etc/users/users.ini for parsing: Permission denied
+Cannot initialize: /opt/splunk/etc/system/metadata/local.meta: Permission denied
+Not found required stanza [general] in /opt/splunk/etc/instance.cfg; latter corrupt
+Failed to open splunk.secret '/opt/splunk/etc/auth/splunk.secret' file. Some passwords will not work. error=Permission denied
+Cannot load to modify: /opt/splunk/etc/system/metadata/local.meta
+/opt/splunk/etc/system/local: Setting /nobody/system/server/sslConfig/sslPassword = $7$bjV9K8FzafNBGmp7TpRQTCxFbaCyVfCI2IYeV1m5bMvLRNMTc5JiiQ==: Cannot load ini file to modify
+Cannot load to modify: /opt/splunk/etc/system/metadata/local.meta
+/opt/splunk/etc/system/local: Setting /nobody/system/server/sslConfig/sslPassword = $7$os8OHA1ndLX0GALM64kU8wHoHLUQ7LOeXGHnhIHDqad/1AjStkQUtw==: Cannot load ini file to modify
+Error opening username mapping file: /opt/splunk/etc/users/users.ini err: Cannot open file=/opt/splunk/etc/users/users.ini for parsing: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_httpinput/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/splunk_instrumentation/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/system/metadata/local.meta: Permission denied
+Cannot initialize: /opt/splunk/etc/apps/learned/metadata/local.meta: Permission denied
+WARNING: Server Certificate Hostname Validation is disabled. Please see server.conf/[sslConfig]/cliVerifyServerName for details.

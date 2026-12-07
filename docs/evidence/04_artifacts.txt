@@ -1,0 +1,14 @@
+PS D:\SOC-Projects> docker exec zeus-victim sh -c "echo [dropped files]; ls -la /victim/C/WINDOWS/system32/sdra64.exe /victim/C/WINDOWS/system32/lowsec/; echo; echo [persistence - Winlogon Userinit hijack]; cat /victim/C/registry/HKLM_SOFTWARE.reg"
+[dropped files]
+-rwxr-xr-x 1 root root 14472 Dec  6 16:17 /victim/C/WINDOWS/system32/sdra64.exe
+
+/victim/C/WINDOWS/system32/lowsec/:
+total 16
+drwxr-xr-x 2 root root 4096 Dec  6 16:17 .
+drwxr-xr-x 1 root root 4096 Dec  6 16:17 ..
+-rw-r--r-- 1 root root  211 Dec  6 16:17 local.ds
+-rw-r--r-- 1 root root   27 Dec  6 16:17 user.ds
+
+[persistence - Winlogon Userinit hijack]
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon]
+"Userinit"="C:\\WINDOWS\\system32\\userinit.exe,C:\\WINDOWS\\system32\\sdra64.exe"
