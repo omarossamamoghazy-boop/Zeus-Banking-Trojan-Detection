@@ -1,4 +1,4 @@
-# Project 1 — Detecting and Analyzing the Zeus Banking Trojan
+# Project 7 — Detecting and Analyzing the Zeus Banking Trojan
 
 **Student:** Omar Osama Moghazi · **Instructor:** Abdelrahman Raslan · **Code:** SOC-WE-EV-2026
 
