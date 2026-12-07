@@ -4,9 +4,9 @@
 **Instructor:** Abdelrahman Raslan  
 **Code:** SOC-WE-EV-2026
 
-**Project:** SOC Diploma — Project 1
-**Environment:** Isolated Docker lab on Windows 11 (AMD Ryzen 5 7535HS, 16 GB RAM)
-**Classification:** Training / detection-engineering · **Date:** 2026-12-06
+**Project:** SOC Diploma — Project 7
+**Environment:** Isolated Docker 
+**Classification:** Training / detection-engineering · 
 
 ---
 
